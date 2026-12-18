@@ -2,7 +2,9 @@
 
 App web **local-first** para estudiar **anatomía, histología, fisiología y clínica** con 12 sistemas, 25 unidades del curso de histología y un atlas de 370 láminas. Todo gratis, sin cuentas, sin backend y funcional sin conexión.
 
-**v0.2 (2026-12-18)** — banco ampliado y nuevas formas de estudiar:
+🌐 **Versión en línea (instalable):** <https://mario-cano30.github.io/soma-med/> — en el celular: Chrome → menú ⋮ → «Instalar app»; iPhone (Safari) → Compartir → «Agregar a inicio». Funciona sin conexión tras la primera carga.
+
+**v0.3 (2026-12-18)** — 12 casos clínicos integradores (uno por sistema), 12 diagramas SVG por sistema, búsqueda global con `Ctrl+K` y PWA instalable. Sobre la base de la v0.2 (banco ampliado):
 
 | Contenido | Cantidad |
 |---|---|
@@ -16,6 +18,8 @@ App web **local-first** para estudiar **anatomía, histología, fisiología y cl
 | Guías de estudio por sistema (Qué · Por qué · Cómo · Trampas) | 12 |
 | Ruta de estudio · Cadenas de correlación · Mnemotecnias · Tablas comparativas | 5 · 8 · 12 mapas + 49 por sistema · 8 |
 | Explicaciones en capas (En simple · Por qué · Trampa) | 328 preguntas de unidades + mayoría del banco base |
+| Casos clínicos integradores (viñeta + 3 pasos de razonamiento) | 12 (uno por sistema) |
+| Diagramas SVG por sistema (esquemas anatómicos con etiquetas) | 12 |
 
 - **Costo:** $0 — sin cuentas, sin backend, sin CDN. Funciona sin conexión una vez cargada.
 - **Datos:** tu progreso vive en `localStorage` de este navegador (clave `soma.v1`); tema y tamaño de letra en `soma.theme` y `soma.scale`. Exporta/importa respaldo JSON desde *Progreso*.
@@ -30,6 +34,10 @@ npm run dev        # http://localhost:5199 (vite.config.ts; --port si quieres ot
 ```
 
 Producción estática: `npm run build` → `dist/` (~34.6 MB con todas las imágenes; se puede servir con `npm run preview` o cualquier hosting estático).
+
+**Publicación:** el repo `Mario-Cano30/soma-med` se despliega solo con GitHub Pages (`.github/workflows/pages.yml`, base `/soma-med/` vía la variable `BASE_PATH` en `vite.config.ts`; las rutas de imagen pasan por `src/lib/asset.ts`). En local, `npm run build` usa base `/` salvo que definas `BASE_PATH=/soma-med/`.
+
+**PWA instalable:** `public/manifest.webmanifest` + `public/sw.js` (service worker registrado solo en producción desde `src/main.tsx`) + iconos en `public/icons/`. Se instala desde el navegador (Android/Chrome: prompt o menú ⋮ → «Instalar app»; iOS/Safari: Compartir → «Agregar a inicio») y cachea navegación e imágenes vistas para funcionar sin conexión.
 
 ## Scripts
 
@@ -49,7 +57,7 @@ Producción estática: `npm run build` → `dist/` (~34.6 MB con todas las imág
 |---|---|
 | `#/inicio` | Panel: nivel, racha, meta diaria, práctica de hoy (simulacro, identificación, repaso), sistemas destacados, curso de histología, perla del día y atajos |
 | `#/sistemas` | Mapa corporal interactivo (12 puntos) + 12 tarjetas con dominio |
-| `#/sistema/<id>` | Detalle con pestañas **Guía · Conceptos · Fisiología · Clínica · Unidades · Atlas · Practicar** (12 ids: `celular`, `musculoesqueletico`, `tegumentario`, `sangre-inmune`, `cardiovascular`, `respiratorio`, `digestivo`, `urinario`, `nervioso`, `endocrino`, `reproductor`, `sentidos`) |
+| `#/sistema/<id>` | Detalle con pestañas **Guía · Conceptos · Fisiología · Clínica · Caso clínico · Unidades · Atlas · Practicar** (12 ids: `celular`, `musculoesqueletico`, `tegumentario`, `sangre-inmune`, `cardiovascular`, `respiratorio`, `digestivo`, `urinario`, `nervioso`, `endocrino`, `reproductor`, `sentidos`) |
 | `#/unidades` | Curso de histología: **Unidades** (25) · **Ruta de estudio** (5 niveles) · **Conexiones** (8 cadenas) · **Mnemotecnia** · **Tablas** (8 comparativas) |
 | `#/unidad/<n\|slug>` | Unidad: teoría en capas (Qué/Por qué/Cómo/Trampas/Regla clínica), fisiología, preguntas, tarjetas, atlas y preguntas abiertas |
 | `#/atlas` | 370 láminas con filtros por sistema, tipo (micrografía/esquema/macroscopía) y origen, búsqueda y visor ampliado (lightbox) |
@@ -98,7 +106,8 @@ soma-med/
    │  ├─ explain.ts              # layersOf(q): capas de explicación de una pregunta
    │  ├─ prefs.ts                # tema y escala de letra (soma.theme, soma.scale)
    │  └─ format.ts               # formatSeconds, pct
-   ├─ components/                # Layout, BodyMap, QuizRunner, Lightbox, Ring, ProgressBar, SubjectBadge, SystemGlyph
+   ├─ components/                # Layout, BodyMap, QuizRunner, Lightbox, CommandPalette (Ctrl+K), Ring, ProgressBar,
+   │                             # SubjectBadge, SystemGlyph, diagrams/SystemDiagram (12 esquemas SVG)
    └─ views/                     # Home, Systems, SystemDetail, Unidades, Unidad, Atlas, Practicar, Simulacro,
                                  # Identificacion, Quiz, Review, ProgressView, Library
 ```

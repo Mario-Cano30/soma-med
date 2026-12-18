@@ -6,6 +6,8 @@ Contexto para agentes que continúen este proyecto. Léelo antes de tocar códig
 
 SOMA — Atlas vivo del cuerpo humano: app web **local-first** para estudiar medicina (anatomía, histología, fisiología, clínica) con 12 sistemas, 25 unidades del curso de histología y un atlas de 370 láminas. Prototipo v0.1 (2026-12-17) y **v0.2 (2026-12-18)** creados con las skills `proyecto-desde-cero` y `oportunidades-proyecto`.
 
+**v0.3 (2026-12-18):** casos clínicos (`src/data/cases.ts` + pestaña «Caso clínico» y `src/views/ClinicalCaseView.tsx`), diagramas SVG por sistema (`src/components/diagrams/SystemDiagram.tsx`, hero de la pestaña Guía), búsqueda global `Ctrl+K` (`src/components/CommandPalette.tsx` montada en `Layout`), exportación a Anki (.txt TSV) en Progreso, y **PWA instalable publicada** en <https://mario-cano30.github.io/soma-med/> (repo público `Mario-Cano30/soma-med`, GitHub Pages vía `.github/workflows/pages.yml`, base `/soma-med/` con `BASE_PATH` + `src/lib/asset.ts`; SW en `public/sw.js` registrado solo en producción desde `main.tsx`).
+
 ## Comandos
 
 | Comando | Uso |
@@ -40,7 +42,7 @@ SOMA — Atlas vivo del cuerpo humano: app web **local-first** para estudiar med
 - Vistas en `src/views/`:
   - `Home` (hero + práctica de hoy + sistemas destacados + curso de histología + perla del día + atajos)
   - `Systems` (BodyMap + grid)
-  - `SystemDetail` (tabs: Guía · Conceptos · Fisiología · Clínica · Unidades · Atlas · Practicar; `visitSystem` en efecto; lightbox en el atlas del sistema)
+  - `SystemDetail` (tabs: Guía · Conceptos · Fisiología · Clínica · Caso clínico · Unidades · Atlas · Practicar; `visitSystem` en efecto; lightbox en el atlas del sistema)
   - `Unidades` (tabs: Unidades · Ruta de estudio · Conexiones · Mnemotecnia · Tablas)
   - `Unidad` (teoría `knowledge` + fisiología + preguntas + tarjetas + atlas + preguntas abiertas)
   - `Atlas` (filtros por sistema / tipo / origen, búsqueda, grid de láminas + `Lightbox`)
@@ -56,7 +58,7 @@ SOMA — Atlas vivo del cuerpo humano: app web **local-first** para estudiar med
 
 - **12 sistemas** en `src/data/systems/` (export nombrado = nombre de archivo): `celular`, `musculoesqueletico`, `tegumentario`, `sangre-inmune`, `cardiovascular`, `respiratorio`, `digestivo`, `urinario`, `nervioso`, `endocrino`, `reproductor`, `sentidos`. Ojo: archivo `sangre-inmune.ts` → export `sangreInmune`, `id: "sangre-inmune"`.
 - **Patrón de ampliación (v0.2)**: cada `<sistema>.ts` envuelve su objeto base con `withExtra({...}, <sistema>Extra)` importado de `./<sistema>.extra.ts`. `merge.ts` define `SystemExtra = Partial<Pick<SystemModule, "guide"|"physiology"|"mnemonics"|"anatomia"|"histologia"|"fisiologia"|"clinical"|"questions"|"flashcards">>` y `withExtra` (concatena arrays; `guide`/`physiology` solo reemplazan si están presentes). Para añadir contenido, edita el `.extra.ts` (no hace falta tocar la base). Si algún día se reescribe un archivo base, conserva el import con `.ts` y el wrapper.
-- Totales actuales (los reporta `npm run validate`): 12 sistemas · 25 unidades · 173 conceptos · 83 perlas · **520 preguntas** (192 base + 328 de unidades; 254 con imagen) · **294 tarjetas** (144 base + 150 de unidades) · **370 láminas** (67 de unidades + 303 de libros: Ross 137, Moore 112, Guyton 54) · 5 niveles de ruta · 8 cadenas de correlación · 12 mnemotecnias del curso + 49 por sistema · 8 tablas comparativas.
+- Totales actuales (los reporta `npm run validate`): 12 sistemas · 25 unidades · 173 conceptos · 83 perlas · **520 preguntas** (192 base + 328 de unidades; 254 con imagen) · **294 tarjetas** (144 base + 150 de unidades) · **370 láminas** (67 de unidades + 303 de libros: Ross 137, Moore 112, Guyton 54) · 5 niveles de ruta · 8 cadenas de correlación · 12 mnemotecnias del curso + 49 por sistema · 8 tablas comparativas · 12 casos clínicos integradores (3 pasos c/u) en `src/data/cases.ts` (`CASES`, `CASE_BY_SYSTEM`).
 - Preguntas: 4 opciones (`answer` 0–3), `explanation`, `source`, opcional `level` (`repaso|examen|clinico`), `simple/why/trap` (capas), `images[]`, `unitId`. Tarjetas: `front, back, source, detail?, image?, imageAlt?, unitId?`. Concepto: `term, essential, detail?, source?, why?, how?, trap?`. `SystemGuide`: `title?, what, why, how, traps, keyRule?, clinical?`.
 - **Unidades**: `src/data/units.data.ts` guarda datos crudos (`UNITS_RAW`, `STUDY_PATH_RAW`, `CORRELATION_CHAINS_RAW`, `MNEMONICS_RAW`, `COMPARE_TABLES_RAW`; la primera línea es `export const UNITS_RAW: unknown = [` para evitar el blowup de tipos literales). `src/data/unidades.ts` los tipa y exporta `UNITS`, `UNIT_MAP`, `UNITS_BY_SYSTEM`, `UNIT_QUESTIONS`, `UNIT_FLASHCARDS`, `UNIT_ATLAS`, `STUDY_PATH`, `CORRELATION_CHAINS`, `MNEMONICS`, `COMPARE_TABLES`, `findUnit(key)` (acepta slug o número 1–25). Unidades 1–25 (ids: 1 `membrana-transporte` … 25 `vesicula-biliar`). Cada unidad: `knowledge` (Qué/Por qué/Cómo/Trampas/Regla clínica), `simple`, `physiology`, `questions`, `flashcards`, `atlas` (kinds `esquema` 17 / `micrografia` 50), `open[]`, `corr?`.
 - `src/data/index.ts` deriva `SYSTEMS` (base + preguntas/tarjetas de sus unidades ya sumadas), `SYSTEM_MAP`, `SYSTEM_ACCENTS`, `accentOf`, `ALL_QUESTIONS`, `ALL_FLASHCARDS`, `QUESTION_MAP`, `QUESTION_SYSTEM`, `FLASHCARD_SYSTEM`, `QUESTION_UNIT`, `IMAGE_QUESTIONS`, `ATLAS_EXTRA`, `ATLAS`, `SYSTEM_COUNTS`, `unitsOf`.

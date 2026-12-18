@@ -5,17 +5,13 @@
 > Score = 2·I + (6−E) + (6−R) + F, máximo 25. F = encaje (5 extiende lo existente · 3 sigue patrones · 1 foránea).
 > Costo: Gratis / Cuenta gratis / Pago.
 
-_Actualizado: 2026-12-18 (v0.2)_
+_Actualizado: 2026-12-18 (v0.3)_
 
 ## En foco
 
 | ID | Oportunidad | Lente | I | E | R | F | Score | Costo | Dónde se enchufa | Estado | Notas |
 |----|-------------|-------|---|---|---|---|-------|-------|------------------|--------|-------|
-| O-001 | Casos clínicos integradores | 0-8 | 5 | 2 | 1 | 5 | 24 | Gratis | `src/types.ts` (`SystemModule.cases`) · `src/views/SystemDetail.tsx` (nueva pestaña) · `src/data/systems/*.ts` | 💡 idea | Hoy solo hay perlas sueltas (`clinical[]`); un caso por sistema enlaza varios conceptos y prepara el examen clínico |
-| O-002 | Búsqueda global (Ctrl+K) | 0-8 | 4 | 2 | 1 | 5 | 22 | Gratis | `src/components/Layout.tsx` (botón) · nuevo `src/components/CommandPalette.tsx` · reutiliza `ALL_QUESTIONS`, `ALL_FLASHCARDS`, `SYSTEMS` | 💡 idea | Con 108 conceptos + 72 tarjetas ya cuesta encontrar «¿dónde vi el surfactante?»; índice en memoria, sin deps |
-| O-003 | PWA offline instalable | 0-8 | 4 | 2 | 2 | 4 | 20 | Gratis | `vite.config.ts` (manifest) · `index.html` · service worker mínimo · reutiliza todo `dist/` | 💡 idea | «Sin conexión» hoy depende de la pestaña abierta; instalarla en el celular/escritorio cierra el círculo local-first |
-| O-004 | Diagramas SVG por sistema | 0-8 | 4 | 3 | 2 | 5 | 20 | Gratis | `src/components/` (nuevo `SystemDiagram.tsx`) · `src/views/SystemDetail.tsx` (hero) · `public/` o SVG inline | 💡 idea | `BodyMap.tsx` ya es SVG inline con hotspots: mismo patrón por sistema (corazón, nefrona, sinapsis…) sin assets externos |
-| O-005 | Exportar tarjetas a Anki (TSV) | 0-8 | 3 | 1 | 1 | 4 | 20 | Gratis | `src/views/ProgressView.tsx` o `Review.tsx` (botón) · reutiliza `ALL_FLASHCARDS` y `FLASHCARD_SYSTEM` | 💡 idea | Muchos estudiantes ya viven en Anki; un `.txt` tabulado (frente↔reverso + sistema) se importa directo, sin backend |
+| — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Mini-specs acordados
 
@@ -32,6 +28,11 @@ _Ninguna pendiente: la v0.2 ejecutó el paquete de contenido y secciones pedido 
 | O-010 | Tema papel / noche + escala de letra A−/A+ (4 niveles) | 2026-12-18 | Navegador: `data-theme=dark`, `data-scale=1` (17.5 px), persisten en `soma.theme`/`soma.scale`; capturas `v2-20`…`v2-22` | `src/lib/prefs.ts`, `src/index.css`, `index.html`, `src/components/Layout.tsx` |
 | O-011 | Teoría nivel ejemplo: 12 guías por sistema, 12 fisiologías integradoras, conceptos con por qué/cómo/trampa, explicaciones en capas (En simple · Por qué · Trampa) | 2026-12-18 | `npm run validate` 0/0 (173 conceptos, 520 preguntas); pestañas Guía/Fisiología renderizadas; capturas `v2-03`, `v2-28`, `v2-12` | `src/data/systems/*.extra.ts`, `src/data/systems/merge.ts`, `src/lib/explain.ts`, `src/components/QuizRunner.tsx` |
 | O-012 | Rediseño v0.2: sistema visual papel/noche, animaciones y pulido responsive (móvil 390 px sin scroll horizontal) | 2026-12-18 | Barrido de 16 rutas sin overflow ni errores de consola; 13 rutas a 390 px OK; capturas `v2-01`…`v2-29` | `src/index.css`, `src/views/*`, `docs/evidencia/` |
+| O-001 | Casos clínicos integradores: 12 casos (uno por sistema) con viñeta, signos vitales, hallazgos y 3 pasos de razonamiento con feedback | 2026-12-18 | Navegador: pestaña «Caso clínico» en los 12 sistemas, flujo completo de 3 pasos con desenlace y perla; captura `v3-03` | `src/data/cases.ts`, `src/types.ts` (`ClinicalCase`), `src/views/ClinicalCaseView.tsx`, `src/views/SystemDetail.tsx` |
+| O-002 | Búsqueda global Ctrl+K entre sistemas, unidades, casos, preguntas, tarjetas y láminas (índice en memoria, sin acentos) | 2026-12-18 | Navegador: «surfactante» → 11 resultados, Enter navega al quiz; captura `v3-01` | `src/components/CommandPalette.tsx`, `src/components/Layout.tsx` |
+| O-003 | PWA instalable + publicación: manifest, iconos, service worker offline, repo público y GitHub Pages automático | 2026-12-18 | URL viva 200 (`/`, manifest, `sw.js`, iconos e imágenes OK); app renderiza en producción sin errores; captura `v3-06`. Nota: el Chromium de verificación bloquea los SW, así que la activación offline se probó por partes (script, caché y manifiesto correctos) | `public/manifest.webmanifest`, `public/sw.js`, `public/icons/`, `.github/workflows/pages.yml`, `vite.config.ts` (`BASE_PATH`), `src/lib/asset.ts`, `src/main.tsx` |
+| O-004 | Diagramas SVG por sistema (12 esquemas etiquetados, inline, con acento del sistema) | 2026-12-18 | Navegador: hero SVG en la pestaña Guía de cada sistema; capturas `v3-04`, `v3-05` | `src/components/diagrams/SystemDiagram.tsx`, `src/views/SystemDetail.tsx` |
+| O-005 | Exportar tarjetas a Anki (.txt TSV con etiquetas) | 2026-12-18 | Navegador: botón en Progreso genera el archivo (294 tarjetas) con mensaje de confirmación | `src/views/ProgressView.tsx` |
 
 ## Descartadas (no re-proponer sin evidencia nueva)
 
