@@ -20,6 +20,7 @@ import { sentidos } from "./systems/sentidos";
 import { UNITS, UNITS_BY_SYSTEM, UNIT_ATLAS } from "./unidades";
 import { ATLAS_EXTRA_RAW } from "./atlas-extra.data";
 import { asset } from "../lib/asset";
+import { enhanceQuestion } from "./question-enhance";
 
 /** Módulos base escritos a mano (6 sistemas por grupo + extras). */
 const BASE_SYSTEMS: SystemModule[] = [
@@ -40,17 +41,17 @@ const BASE_SYSTEMS: SystemModule[] = [
 /** Sistemas con su banco ampliado: base + preguntas y tarjetas de sus unidades. */
 export const SYSTEMS: SystemModule[] = BASE_SYSTEMS.map((s) => {
   const units = UNITS_BY_SYSTEM[s.id] ?? [];
-  if (units.length === 0) return s;
   return {
     ...s,
-    questions: [...s.questions, ...units.flatMap((u) => u.questions)].map(
-      (q) =>
+    questions: [...s.questions, ...units.flatMap((u) => u.questions)].map((q) =>
+      enhanceQuestion(
         q.images
           ? {
               ...q,
               images: q.images.map((im) => ({ ...im, src: asset(im.src) })),
             }
           : q,
+      ),
     ),
     flashcards: [...s.flashcards, ...units.flatMap((u) => u.flashcards)].map(
       (f) => (f.image ? { ...f, image: asset(f.image) } : f),

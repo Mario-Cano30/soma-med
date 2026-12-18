@@ -5,7 +5,7 @@
 > Score = 2·I + (6−E) + (6−R) + F, máximo 25. F = encaje (5 extiende lo existente · 3 sigue patrones · 1 foránea).
 > Costo: Gratis / Cuenta gratis / Pago.
 
-_Actualizado: 2026-12-18 (v0.3)_
+_Actualizado: 2026-12-18 (v0.4)_
 
 ## En foco
 
@@ -33,6 +33,7 @@ _Ninguna pendiente: la v0.2 ejecutó el paquete de contenido y secciones pedido 
 | O-003 | PWA instalable + publicación: manifest, iconos, service worker offline, repo público y GitHub Pages automático | 2026-12-18 | URL viva 200 (`/`, manifest, `sw.js`, iconos e imágenes OK); app renderiza en producción sin errores; captura `v3-06`. Nota: el Chromium de verificación bloquea los SW, así que la activación offline se probó por partes (script, caché y manifiesto correctos) | `public/manifest.webmanifest`, `public/sw.js`, `public/icons/`, `.github/workflows/pages.yml`, `vite.config.ts` (`BASE_PATH`), `src/lib/asset.ts`, `src/main.tsx` |
 | O-004 | Diagramas SVG por sistema (12 esquemas etiquetados, inline, con acento del sistema) | 2026-12-18 | Navegador: hero SVG en la pestaña Guía de cada sistema; capturas `v3-04`, `v3-05` | `src/components/diagrams/SystemDiagram.tsx`, `src/views/SystemDetail.tsx` |
 | O-005 | Exportar tarjetas a Anki (.txt TSV con etiquetas) | 2026-12-18 | Navegador: botón en Progreso genera el archivo (294 tarjetas) con mensaje de confirmación | `src/views/ProgressView.tsx` |
+| O-013 | Explicaciones completas en las 520 preguntas (11 bloques estilo referencia: mecanismo, por qué no las otras, clave visual, correlación clínica…) unificadas en quiz y resultados | 2026-12-18 | `npm run verify` 0/0; navegador: 11 bloques + chips «Conecta con» en quiz y resultados (`v4-01`, `v4-02`, `v4-03`); bug de `u-<número>` corregido | `src/data/enhance/*.ts` (12), `src/data/question-enhance.ts`, `src/lib/explain.ts`, `src/components/QuizRunner.tsx` |
 
 ## Descartadas (no re-proponer sin evidencia nueva)
 

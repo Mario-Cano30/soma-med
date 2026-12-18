@@ -16,15 +16,18 @@ import {
   UNITS_RAW,
 } from "./units.data";
 import { asset } from "../lib/asset";
+import { enhanceQuestion } from "./question-enhance";
 
 /** Aplica la base de despliegue a todas las rutas de imagen de la unidad. */
 function withAssets(u: UnitModule): UnitModule {
   return {
     ...u,
-    questions: u.questions.map((q) => ({
-      ...q,
-      images: q.images?.map((im) => ({ ...im, src: asset(im.src) })),
-    })),
+    questions: u.questions.map((q) =>
+      enhanceQuestion({
+        ...q,
+        images: q.images?.map((im) => ({ ...im, src: asset(im.src) })),
+      }),
+    ),
     flashcards: u.flashcards.map((f) =>
       f.image ? { ...f, image: asset(f.image) } : f,
     ),

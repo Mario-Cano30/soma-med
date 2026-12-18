@@ -8,6 +8,7 @@ import {
   CircleX,
   Clock,
   Lightbulb,
+  Link2,
   RotateCcw,
   ShieldAlert,
   Timer,
@@ -15,10 +16,12 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { QUESTION_SYSTEM, SYSTEM_MAP, accentOf } from "../data";
+import { UNIT_MAP } from "../data/unidades";
 import { layersOf } from "../lib/explain";
 import { formatSeconds } from "../lib/format";
 import type { QuizItem } from "../lib/quiz";
 import { useStore } from "../lib/store-context";
+import type { Question } from "../types";
 import { SUBJECT_MAP } from "../types";
 import { Lightbox } from "./Lightbox";
 import { ProgressBar } from "./ProgressBar";
@@ -26,6 +29,61 @@ import { Ring } from "./Ring";
 import { SubjectBadge } from "./SubjectBadge";
 
 const LETTERS = ["A", "B", "C", "D"];
+
+/** Bloques completos de explicación: iguales al responder y al repasar resultados. */
+function FeedbackLayers({ q }: { q: Question }) {
+  const unit = q.unitId ? UNIT_MAP[q.unitId] : undefined;
+  const sid = QUESTION_SYSTEM[q.id];
+  return (
+    <div className="mt-3 space-y-3">
+      {layersOf(q).map((l) => {
+        const Icon = l.icon;
+        return (
+          <div key={l.label}>
+            <p
+              className={`label-xs flex items-center gap-1.5 ${
+                l.tone === "warn" ? "text-warn" : ""
+              }`}
+            >
+              <Icon size={13} /> {l.label}
+            </p>
+            <p className="mt-0.5 text-sm leading-relaxed text-ink2">{l.text}</p>
+          </div>
+        );
+      })}
+      {unit?.corr && unit.corr.length > 0 && (
+        <div>
+          <p className="label-xs flex items-center gap-1.5">
+            <Link2 size={13} /> Conecta con
+          </p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {unit.corr.map((c) => (
+              <a
+                key={`${c.unitId}-${c.label}`}
+                href={`#/unidad/${c.unitId}`}
+                className="chip transition hover:border-accent"
+              >
+                {c.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-2 pt-1">
+        {unit ? (
+          <a href={`#/unidad/${unit.id}`} className="btn btn-ghost btn-sm">
+            Ver fisiología y micrografías de esta unidad{" "}
+            <ArrowRight size={13} />
+          </a>
+        ) : sid ? (
+          <a href={`#/sistema/${sid}`} className="btn btn-ghost btn-sm">
+            Ver el sistema completo <ArrowRight size={13} />
+          </a>
+        ) : null}
+      </div>
+    </div>
+  );
+}
 
 export interface QuizOutcome {
   answers: (number | null)[];
@@ -430,20 +488,7 @@ export function QuizRunner({
                 ? "¡Correcto!"
                 : `Casi — la respuesta correcta era ${LETTERS[it.answer]}`}
             </p>
-            <div className="mt-3 space-y-2.5">
-              {layersOf(it.q).map((l) => (
-                <div key={l.label}>
-                  <p
-                    className={`label-xs ${l.tone === "warn" ? "text-warn" : ""}`}
-                  >
-                    {l.label}
-                  </p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-ink2">
-                    {l.text}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <FeedbackLayers q={it.q} />
             {it.q.source && (
               <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/70 px-2.5 py-1 text-[11px] text-ink3">
                 <BookOpen size={11} /> {it.q.source}
@@ -685,16 +730,7 @@ function Results({
                       </p>
                     </div>
                   </div>
-                  <div className="mt-3 space-y-1.5">
-                    <p className="text-sm leading-relaxed text-ink2">
-                      {it.q.simple ?? it.q.explanation}
-                    </p>
-                    {it.q.trap && (
-                      <p className="text-sm leading-relaxed text-warn">
-                        Trampa: {it.q.trap}
-                      </p>
-                    )}
-                  </div>
+                  <FeedbackLayers q={it.q} />
                   <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
                     <span
                       className="rounded-full px-2.5 py-1 font-semibold"

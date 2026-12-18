@@ -8,6 +8,10 @@ SOMA — Atlas vivo del cuerpo humano: app web **local-first** para estudiar med
 
 **v0.3 (2026-12-18):** casos clínicos (`src/data/cases.ts` + pestaña «Caso clínico» y `src/views/ClinicalCaseView.tsx`), diagramas SVG por sistema (`src/components/diagrams/SystemDiagram.tsx`, hero de la pestaña Guía), búsqueda global `Ctrl+K` (`src/components/CommandPalette.tsx` montada en `Layout`), exportación a Anki (.txt TSV) en Progreso, y **PWA instalable publicada** en <https://mario-cano30.github.io/soma-med/> (repo público `Mario-Cano30/soma-med`, GitHub Pages vía `.github/workflows/pages.yml`, base `/soma-med/` con `BASE_PATH` + `src/lib/asset.ts`; SW en `public/sw.js` registrado solo en producción desde `main.tsx`).
 
+**v0.4 (2026-12-18) en adelante:** la explicación de CADA pregunta se completa con `src/data/enhance/<sistema>.ts` (`BOOST: Record<string, QuestionBoost>`, 520 entradas en 12 archivos), aplicada al final de la cadena por `enhanceQuestion` (`src/data/question-enhance.ts`, importado por `index.ts` y `unidades.ts`). `QuestionBoost` permite sobrescribir `explanation/simple/why/trap/source` y añadir `mechanism, whyNot, connects, visual, keyPoint, clinical`. La UI la unifica `FeedbackLayers` en `QuizRunner` (quiz y resultados) leyendo `layersOf(q)` (`src/lib/explain.ts`), que deriva interconexión de `unit.corr`, clave visual del atlas de la unidad y correlación clínica de unidad/sistema cuando la pregunta no las trae. Para añadir contenido a una pregunta: edita su archivo `enhance/<sistema>.ts`. Regla: descartar distractores por CONTENIDO (las opciones se barajan en la UI), nunca por letra.
+
+**Bug corregido en v0.4:** `#/quiz/u-<número>` y `#/repaso/u-<número>` caían en silencio al quiz mixto porque solo aceptaban el slug; ahora ambos usan `findUnit` (número 1–25 o slug).
+
 ## Comandos
 
 | Comando | Uso |

@@ -88,6 +88,18 @@ export interface Question {
   simple?: string;
   why?: string;
   trap?: string;
+  /** Funcionamiento completo con tecnicismos (bloque v0.4). */
+  mechanism?: string;
+  /** Por qué no son correctas las demás opciones (bloque v0.4). */
+  whyNot?: string;
+  /** Interconexión con otros temas (si no, se deriva de la unidad). */
+  connects?: string;
+  /** Clave visual / de microscopio (si no, se deriva del atlas de la unidad). */
+  visual?: string;
+  /** Frase clave para recordar (bloque v0.4). */
+  keyPoint?: string;
+  /** Correlación clínica breve (si no, se deriva de unidad/sistema). */
+  clinical?: string;
   /** Unidad del curso de histología a la que pertenece (si aplica). */
   unitId?: string;
 }

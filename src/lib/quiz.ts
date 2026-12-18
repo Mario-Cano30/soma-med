@@ -1,5 +1,5 @@
 import { ALL_QUESTIONS, SYSTEM_MAP } from "../data";
-import { UNIT_MAP } from "../data/unidades";
+import { findUnit } from "../data/unidades";
 import type { Question } from "../types";
 
 export interface QuizItem {
@@ -48,7 +48,7 @@ const MIXED_QUIZ_SIZE = 10;
  */
 export function buildQuiz(target: string): QuizSessionData {
   if (target.startsWith("u-")) {
-    const unit = UNIT_MAP[target.slice(2)];
+    const unit = findUnit(target.slice(2));
     if (unit && unit.questions.length > 0) {
       return {
         mode: "unidad",

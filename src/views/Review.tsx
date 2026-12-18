@@ -12,7 +12,7 @@ import {
   SYSTEM_MAP,
   accentOf,
 } from "../data";
-import { UNIT_MAP } from "../data/unidades";
+import { UNIT_MAP, findUnit } from "../data/unidades";
 import { todayISO } from "../lib/dates";
 import { GRADES, previewInterval } from "../lib/srs";
 import type { Grade } from "../lib/srs";
@@ -56,7 +56,7 @@ interface Scope {
 
 function resolveScope(param?: string): Scope {
   if (param && param.startsWith("u-")) {
-    const unit = UNIT_MAP[param.slice(2)];
+    const unit = findUnit(param.slice(2));
     if (unit) {
       return {
         cards: unit.flashcards,
