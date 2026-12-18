@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX" data-theme="light" data-scale="0">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/icon-180.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4efe5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SOMA" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta
+      name="description"
+      content="SOMA — atlas vivo del cuerpo humano: estudia anatomía, histología y fisiología con 25 unidades, atlas de micrografías, más de 500 preguntas, simulacros e identificación rápida. Basado en Ross, Moore, Guyton y Nielsen."
+    />
+    <title>SOMA · Atlas vivo del cuerpo humano</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("soma.theme");
+          if (t !== "light" && t !== "dark") t = "light";
+          document.documentElement.setAttribute("data-theme", t);
+          var s = localStorage.getItem("soma.scale");
+          if (s && /^[0-3]$/.test(s))
+            document.documentElement.setAttribute("data-scale", s);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
