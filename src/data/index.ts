@@ -21,6 +21,7 @@ import { UNITS, UNITS_BY_SYSTEM, UNIT_ATLAS } from "./unidades";
 import { ATLAS_EXTRA_RAW } from "./atlas-extra.data";
 import { asset } from "../lib/asset";
 import { enhanceQuestion } from "./question-enhance";
+import { EXTRA_QUESTIONS } from "./questions-extra";
 
 /** Módulos base escritos a mano (6 sistemas por grupo + extras). */
 const BASE_SYSTEMS: SystemModule[] = [
@@ -43,7 +44,11 @@ export const SYSTEMS: SystemModule[] = BASE_SYSTEMS.map((s) => {
   const units = UNITS_BY_SYSTEM[s.id] ?? [];
   return {
     ...s,
-    questions: [...s.questions, ...units.flatMap((u) => u.questions)].map((q) =>
+    questions: [
+      ...s.questions,
+      ...units.flatMap((u) => u.questions),
+      ...(EXTRA_QUESTIONS[s.id] ?? []),
+    ].map((q) =>
       enhanceQuestion(
         q.images
           ? {

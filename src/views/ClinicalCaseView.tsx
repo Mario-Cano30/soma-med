@@ -9,16 +9,27 @@ import {
   Stethoscope,
   X,
 } from "lucide-react";
-import { CASE_BY_SYSTEM } from "../data/cases";
+import { CASES_BY_SYSTEM } from "../data/cases";
 
 export function ClinicalCaseView({ systemId }: { systemId: string }) {
-  const c = CASE_BY_SYSTEM[systemId];
+  const list = CASES_BY_SYSTEM[systemId] ?? [];
+  const [caseIdx, setCaseIdx] = useState(0);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
+  const c = list[caseIdx];
+
   if (!c) return null;
+
+  function selectCase(i: number) {
+    setCaseIdx(i);
+    setIdx(0);
+    setPicked(null);
+    setScore(0);
+    setDone(false);
+  }
 
   const step = c.steps[idx];
   const isLast = idx === c.steps.length - 1;
@@ -49,6 +60,26 @@ export function ClinicalCaseView({ systemId }: { systemId: string }) {
 
   return (
     <div className="space-y-5">
+      {list.length > 1 && (
+        <div
+          className="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Casos clínicos del sistema"
+        >
+          {list.map((cc, i) => (
+            <button
+              key={cc.id}
+              type="button"
+              role="tab"
+              aria-selected={i === caseIdx}
+              onClick={() => selectCase(i)}
+              className={`chip ${i === caseIdx ? "chip-active" : ""}`}
+            >
+              Caso {i + 1}
+            </button>
+          ))}
+        </div>
+      )}
       <header>
         <p className="kicker">Caso clínico integrador</p>
         <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">

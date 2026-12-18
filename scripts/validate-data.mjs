@@ -256,6 +256,22 @@ if (existsSync(atlasPath)) {
   }
 }
 
+// Preguntas nuevas por sistema (questions-extra.ts): mismas reglas que las del banco.
+const extraPath = path.join(root, "src/data/questions-extra.ts");
+if (existsSync(extraPath)) {
+  const m = await import(pathToFileURL(extraPath).href);
+  const extras = m.EXTRA_QUESTIONS ?? {};
+  for (const [sysId, qs] of Object.entries(extras)) {
+    if (!perSystem[sysId])
+      errors.push(`questions-extra: sistema inválido ${sysId}`);
+    const bucket = perSystem[sysId] ?? { questions: 0, flashcards: 0 };
+    for (const q of qs) {
+      checkQuestion(`extra ${sysId}`, q, bucket);
+      totals.questionsExtra = (totals.questionsExtra ?? 0) + 1;
+    }
+  }
+}
+
 console.log(
   "Sistemas:",
   seenSystem.size,

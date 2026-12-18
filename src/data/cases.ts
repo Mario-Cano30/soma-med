@@ -1,4 +1,5 @@
 import type { ClinicalCase } from "../types";
+import { CASES_EXTRA } from "./cases-extra";
 
 export const CASES: ClinicalCase[] = [
   {
@@ -655,6 +656,14 @@ export const CASES: ClinicalCase[] = [
   },
 ];
 
+export const ALL_CASES: ClinicalCase[] = [...CASES, ...CASES_EXTRA];
+
+export const CASES_BY_SYSTEM: Record<string, ClinicalCase[]> = (() => {
+  const out: Record<string, ClinicalCase[]> = {};
+  for (const c of ALL_CASES) (out[c.systemId] ??= []).push(c);
+  return out;
+})();
+
 export const CASE_BY_SYSTEM: Record<string, ClinicalCase> = Object.fromEntries(
-  CASES.map((c) => [c.systemId, c]),
+  ALL_CASES.map((c) => [c.systemId, c]),
 );

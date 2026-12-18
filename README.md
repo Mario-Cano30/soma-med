@@ -4,6 +4,8 @@ App web **local-first** para estudiar **anatomía, histología, fisiología y cl
 
 🌐 **Versión en línea (instalable):** <https://mario-cano30.github.io/soma-med/> — en el celular: Chrome → menú ⋮ → «Instalar app»; iPhone (Safari) → Compartir → «Agregar a inicio». Funciona sin conexión tras la primera carga.
 
+**v0.4.1 (2026-12-18)** — más contenido: **24 preguntas nuevas** (2 por sistema, con explicación completa, total 544), **24 casos clínicos** (2 por sistema con selector) y **25 diagramas por unidad** de histología (uno por unidad, en su propia página).
+
 **v0.4 (2026-12-18)** — explicaciones completas en las **520 preguntas** (estilo referencia, mejorado): al responder ves Explicación → En simple → Funcionamiento completo → ¿Por qué es así? → **Por qué no son las otras** → Cómo se interconecta → Clave visual → Posible confusión → Clave para recordar → Correlación clínica → fuente, con chips «Conecta con» y enlace a la unidad/sistema. Las mismas capas se muestran en los resultados (antes se veía menos). Etiquetas con iconos en todo el recuadro.
 
 **v0.3 (2026-12-18)** — 12 casos clínicos integradores (uno por sistema), 12 diagramas SVG por sistema, búsqueda global con `Ctrl+K`, exportar tarjetas a Anki y PWA instalable publicada. Sobre la base de la v0.2 (banco ampliado):

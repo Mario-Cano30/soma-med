@@ -5,7 +5,7 @@
 > Score = 2·I + (6−E) + (6−R) + F, máximo 25. F = encaje (5 extiende lo existente · 3 sigue patrones · 1 foránea).
 > Costo: Gratis / Cuenta gratis / Pago.
 
-_Actualizado: 2026-12-18 (v0.4)_
+_Actualizado: 2026-12-18 (v0.4.1)_
 
 ## En foco
 
@@ -34,6 +34,9 @@ _Ninguna pendiente: la v0.2 ejecutó el paquete de contenido y secciones pedido 
 | O-004 | Diagramas SVG por sistema (12 esquemas etiquetados, inline, con acento del sistema) | 2026-12-18 | Navegador: hero SVG en la pestaña Guía de cada sistema; capturas `v3-04`, `v3-05` | `src/components/diagrams/SystemDiagram.tsx`, `src/views/SystemDetail.tsx` |
 | O-005 | Exportar tarjetas a Anki (.txt TSV con etiquetas) | 2026-12-18 | Navegador: botón en Progreso genera el archivo (294 tarjetas) con mensaje de confirmación | `src/views/ProgressView.tsx` |
 | O-013 | Explicaciones completas en las 520 preguntas (11 bloques estilo referencia: mecanismo, por qué no las otras, clave visual, correlación clínica…) unificadas en quiz y resultados | 2026-12-18 | `npm run verify` 0/0; navegador: 11 bloques + chips «Conecta con» en quiz y resultados (`v4-01`, `v4-02`, `v4-03`); bug de `u-<número>` corregido | `src/data/enhance/*.ts` (12), `src/data/question-enhance.ts`, `src/lib/explain.ts`, `src/components/QuizRunner.tsx` |
+| O-014 | Más preguntas por tema: 24 nuevas (2 por sistema) con explicación completa desde el inicio | 2026-12-18 | `npm run verify` 0/0 (`questionsExtra: 24`); navegador: contadores por sistema subieron (1/20 en cardiovascular sigue, banco mayor) | `src/data/questions-extra.ts`, `src/data/index.ts`, `scripts/validate-data.mjs` |
+| O-015 | Más casos por sistema: 24 casos (2 por sistema) con selector Caso 1/Caso 2 | 2026-12-18 | Navegador: chips Caso 1/Caso 2 en la pestaña Caso clínico, cambio de viñeta verificado | `src/data/cases-extra.ts`, `src/data/cases.ts`, `src/views/ClinicalCaseView.tsx` |
+| O-016 | Diagramas por unidad de histología: 25 esquemas SVG temáticos | 2026-12-18 | Navegador: esquema visible en unidad 1 (membrana) y 25 (vesícula), etiquetas nítidas; capturas `v4-04`, `v4-05` | `src/components/diagrams/UnitDiagram.tsx`, `src/views/Unidad.tsx` |
 
 ## Descartadas (no re-proponer sin evidencia nueva)
 

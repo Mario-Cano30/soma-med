@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Lightbox } from "../components/Lightbox";
 import type { LightboxItem } from "../components/Lightbox";
+import { UnitDiagram } from "../components/diagrams/UnitDiagram";
 import { SYSTEM_MAP, accentOf } from "../data";
 import { STUDY_PATH, UNITS, UNIT_MAP, findUnit } from "../data/unidades";
 import type { AtlasPlate } from "../types";
@@ -214,6 +215,18 @@ export function Unidad({ id }: { id: string }) {
           </div>
         </div>
       </header>
+
+      {/* Esquema de la unidad */}
+      <section className="card p-4 sm:p-5" aria-label="Esquema de la unidad">
+        <UnitDiagram
+          unitId={unit.id}
+          systemId={unit.systemId}
+          className="mx-auto w-full max-w-2xl"
+        />
+        <p className="mt-2 text-center text-xs text-ink3">
+          Esquema de la unidad · {unit.short}
+        </p>
+      </section>
 
       {/* Guía de estudio */}
       <section aria-label="Guía de estudio">
